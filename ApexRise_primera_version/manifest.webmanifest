@@ -1,0 +1,16 @@
+{
+  "name": "ApexRise",
+  "short_name": "ApexRise",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07113f",
+  "theme_color": "#07113f",
+  "icons": [
+    {
+      "src": "./assets/apexrise-logo.webp",
+      "sizes": "any",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}

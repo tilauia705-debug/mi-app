@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07113f">
+  <meta name="description" content="ApexRise: tu entrenamiento, tu progreso, tu disciplina.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/apexrise-logo.webp">
+  <link rel="stylesheet" href="./styles.css">
+  <title>ApexRise</title>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("apexrise_theme") === "light") {
+          document.documentElement.classList.add("light-theme");
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <div id="authView" class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand-logo-box">
+        <img src="./assets/apexrise-logo.webp" onload="if(this.nextElementSibling)this.nextElementSibling.style.display='none'" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='grid'" class="brand-logo" alt="ApexRise">
+        <div class="brand-fallback" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="64" height="64">
+            <polygon points="32,8 56,52 44,52 32,29 20,52 8,52" fill="#08bce9"/>
+            <path d="M16 44 L34 22 L48 38" fill="none" stroke="#ff572d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="brand-word"><span>APEX</span><b>RISE</b></div>
+      <p class="muted">Tu entrenamiento. Tu progreso. Tu disciplina.</p>
+      <div class="auth-tabs"><button type="button" class="tab active" id="loginTab">Iniciar sesión</button><button type="button" class="tab" id="signupTab">Crear cuenta</button></div>
+      <form id="authForm">
+        <label>Correo electrónico<input id="email" type="email" required autocomplete="email" placeholder="tu@correo.com"></label>
+        <label>Contraseña<input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="Mínimo 6 caracteres"></label>
+        <button type="submit" class="primary full" id="authSubmit">Entrar</button>
+      </form>
+      <p id="authMessage" class="message"></p>
+    </div>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar">
+      <button type="button" class="brand-mini" data-page="home"><img src="./assets/apexrise-logo.webp" onerror="this.style.display='none'" alt=""><span>APEX<b>RISE</b></span></button>
+      <div class="top-actions"><span id="userEmail" class="user-email"></span><button type="button" id="settingsToggle" class="icon-btn" aria-label="Configuración">⚙</button></div>
+    </header>
+
+    <div id="settingsMenu" class="dropdown hidden" role="menu">
+      <button type="button" data-action="theme" id="themeToggleBtn">☀ Modo claro</button>
+      <button type="button" data-action="profile">👤 Mi perfil</button>
+      <button type="button" data-action="sync">☁ Estado de sincronización</button>
+      <hr class="menu-divider">
+      <button type="button" data-action="logout" class="logout-item">⎋ Cerrar sesión</button>
+    </div>
+
+    <main class="main">
+      <section id="homePage" class="page active">
+        <div class="home-quick-bar">
+          <span id="homeUserEmail" class="user-email"></span>
+          <button type="button" id="homeSettingsBtn" class="small-btn">⚙ Cuenta y ajustes</button>
+        </div>
+        <div class="hero">
+          <div><p class="eyebrow">SUPERA TUS LÍMITES</p><h1>Construí tu mejor versión.</h1><p class="muted">Cada sesión cuenta. Cada hábito suma.</p></div>
+          <img src="./assets/apexrise-logo.webp" onerror="this.style.display='none'" alt="ApexRise" class="hero-logo">
+        </div>
+        <button type="button" class="train-feature" data-page="train"><span class="play">▶</span><span><b>ENTRENAR AHORA</b><small>Comenzá una sesión y registrá cada avance</small></span><span class="arrow">→</span></button>
+        <div class="section-heading"><h2>Tu espacio de entrenamiento</h2><span class="muted">Elegí una sección</span></div>
+        <div class="menu-grid">
+          <button type="button" class="menu-card cyan" data-page="routine"><span>▦</span><b>Rutina</b><small>Plan semanal y calendario</small></button>
+          <button type="button" class="menu-card orange" data-page="exercises"><span>✦</span><b>Ejercicios</b><small>Biblioteca y técnica</small></button>
+          <button type="button" class="menu-card cyan" data-page="progress"><span>↗</span><b>Progresión</b><small>Historial y récords</small></button>
+          <button type="button" class="menu-card orange" data-page="habits"><span>✓</span><b>Retos y hábitos</b><small>Metas y constancia</small></button>
+        </div>
+        <div class="stats-row"><div class="stat"><strong id="homeSessions">0</strong><span>Sesiones registradas</span></div><div class="stat"><strong id="homeHabits">0</strong><span>Hábitos activos</span></div><div class="stat"><strong id="homeStreak">0</strong><span>Días de racha</span></div></div>
+      </section>
+
+      <section id="trainPage" class="page">
+        <div class="page-head"><div><p class="eyebrow">MODO ACTIVO</p><h1>Entrenar ahora</h1><p class="muted">Registrá tu sesión en tiempo real.</p></div><button type="button" class="ghost" data-page="home">← Inicio</button></div>
+
+        <div class="panel timer-panel">
+          <div class="timer-label">TIEMPO DE SESIÓN</div>
+          <div id="timer" class="timer">00:00:00</div>
+          <div class="button-row">
+            <button type="button" id="timerStart" class="primary">▶ Iniciar</button>
+            <button type="button" id="timerPause" class="secondary">Ⅱ Pausar</button>
+            <button type="button" id="timerReset" class="ghost">↺ Reiniciar</button>
+          </div>
+        </div>
+
+        <div class="panel interval-panel">
+          <div class="panel-title">
+            <div>
+              <h2>Temporizador de intervalos</h2>
+              <p class="muted interval-sub">Ideal para calentamiento al inicio o estiramiento al final.</p>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="small-btn" id="presetWarmup">Calentamiento</button>
+              <button type="button" class="small-btn" id="presetStretch">Estiramiento</button>
+            </div>
+          </div>
+
+          <div class="interval-config">
+            <label class="mini-field">
+              <span>Intervalo (seg)</span>
+              <input id="intWorkSec" type="number" min="5" max="3600" value="30">
+            </label>
+            <label class="mini-field">
+              <span>Descanso / cambio (seg)</span>
+              <input id="intRestSec" type="number" min="0" max="3600" value="10">
+            </label>
+            <label class="mini-field">
+              <span>Rondas</span>
+              <input id="intRounds" type="number" min="1" max="100" value="6">
+            </label>
+          </div>
+
+          <div class="interval-display-box">
+            <div id="intPhaseLabel" class="int-phase work">INTERVALO</div>
+            <div id="intDisplay" class="int-display">00:30</div>
+            <div id="intRoundLabel" class="muted">Ronda 1 de 6</div>
+          </div>
+
+          <div class="interval-volume-row">
+            <label class="volume-field">
+              <span>Volumen del aviso: <b id="intVolLabel">85%</b></span>
+              <input id="intVolume" type="range" min="0" max="100" step="5" value="85">
+            </label>
+            <button type="button" class="small-btn" id="intTestSound">🔊 Probar</button>
+          </div>
+
+          <div class="button-row">
+            <button type="button" id="intStart" class="primary">▶ Iniciar intervalos</button>
+            <button type="button" id="intPause" class="secondary">Ⅱ Pausar</button>
+            <button type="button" id="intReset" class="ghost">↺ Reiniciar</button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-title">
+              <h2>Bloques y series</h2>
+              <button type="button" id="addBlock" class="small-btn">＋ Agregar bloque</button>
+            </div>
+            <div id="blocks"></div>
+          </div>
+          <div class="panel">
+            <h2>Notas de la sesión</h2>
+            <textarea id="sessionNotes" placeholder="¿Cómo te sentiste? ¿Qué querés mejorar?"></textarea>
+            <button type="button" id="saveSession" class="primary full">Guardar entrenamiento</button>
+            <p id="trainMessage" class="message"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="routinePage" class="page">
+        <div class="page-head"><div><p class="eyebrow">PLANIFICACIÓN</p><h1>Mi rutina</h1><p class="muted">Organizá tus días de entrenamiento y descanso.</p></div><button type="button" class="ghost" data-page="home">← Inicio</button></div>
+        <div class="panel"><h2>Plan semanal</h2><p class="muted">Elegí el tipo de día. Los descansos comienzan en amarillo.</p><div id="weekPlan" class="week-grid"></div><button type="button" id="saveRoutine" class="primary">Guardar rutina</button></div>
+        <div class="panel"><div class="panel-title"><h2>Calendario mensual</h2><div class="calendar-nav"><button type="button" id="prevMonth" class="small-btn">‹</button><b id="monthLabel"></b><button type="button" id="nextMonth" class="small-btn">›</button></div></div><div class="calendar" id="calendar"></div><div class="legend"><span><i class="green"></i>Cumplido</span><span><i class="red"></i>No cumplido</span><span><i class="yellow"></i>Descanso</span><span><i class="blue"></i>Planificado</span></div><p class="muted">Tocá un día para cambiar su estado.</p></div>
+      </section>
+
+      <section id="exercisesPage" class="page">
+        <div class="page-head"><div><p class="eyebrow">BIBLIOTECA</p><h1>Ejercicios</h1><p class="muted">Filtrá por zona o equipo y tocá cada ejercicio para ver su técnica.</p></div><button type="button" class="ghost" data-page="home">← Inicio</button></div>
+
+        <div class="exercise-filters">
+          <input id="exerciseSearch" class="search" placeholder="Buscar ejercicio…">
+          <select id="bodyPartFilter" class="filter-select" aria-label="Parte del cuerpo">
+            <option value="all">Todas las zonas</option>
+            <option value="Piernas y glúteos">Piernas y glúteos</option>
+            <option value="Pecho">Pecho</option>
+            <option value="Espalda">Espalda</option>
+            <option value="Hombros">Hombros</option>
+            <option value="Brazos">Brazos</option>
+            <option value="Core">Core</option>
+          </select>
+          <select id="equipmentFilter" class="filter-select" aria-label="Equipo">
+            <option value="all">Todos (con y sin equipo)</option>
+            <option value="Sin equipo">Sin equipo</option>
+            <option value="Con equipo">Con equipo</option>
+          </select>
+        </div>
+        <div id="exerciseCount" class="muted exercise-count"></div>
+        <div id="exerciseList" class="exercise-grid"></div>
+      </section>
+
+      <section id="progressPage" class="page">
+        <div class="page-head"><div><p class="eyebrow">EVOLUCIÓN</p><h1>Mi progresión</h1><p class="muted">Tu constancia también se mide.</p></div><button type="button" class="ghost" data-page="home">← Inicio</button></div>
+        <div class="stats-row"><div class="stat"><strong id="totalSessions">0</strong><span>Sesiones</span></div><div class="stat"><strong id="totalMinutes">0</strong><span>Minutos entrenados</span></div><div class="stat"><strong id="totalBlocks">0</strong><span>Bloques completados</span></div></div>
+        <div class="panel"><h2>Sesiones por semana</h2><div id="progressChart" class="bar-chart"></div></div>
+        <div class="panel"><h2>Récords personales</h2><div class="record-form"><input id="recordName" placeholder="Ej. Sentadilla"><input id="recordValue" placeholder="Marca / peso / repeticiones"><button type="button" id="addRecord" class="primary">Agregar</button></div><div id="records"></div></div>
+        <div class="panel"><h2>Historial completo</h2><div id="history"></div></div>
+      </section>
+
+      <section id="habitsPage" class="page">
+        <div class="page-head"><div><p class="eyebrow">DISCIPLINA DIARIA</p><h1>Retos y hábitos</h1><p class="muted">Pequeñas acciones, grandes cambios.</p></div><button type="button" class="ghost" data-page="home">← Inicio</button></div>
+        <div class="panel"><h2>Mis hábitos diarios</h2><div class="record-form"><input id="habitName" placeholder="Ej. Tomar agua"><button type="button" id="addHabit" class="primary">＋ Agregar hábito</button></div><div id="habitList"></div></div>
+        <div class="panel"><h2>Metas personales</h2><div class="record-form"><input id="goalName" placeholder="Escribí una meta"><button type="button" id="addGoal" class="primary">＋ Agregar meta</button></div><div id="goalList"></div></div>
+      </section>
+    </main>
+    <nav class="bottom-nav"><button type="button" data-page="home" class="active">⌂<small>Inicio</small></button><button type="button" data-page="routine">▦<small>Rutina</small></button><button type="button" data-page="train" class="nav-train">▶<small>Entrenar</small></button><button type="button" data-page="progress">↗<small>Progreso</small></button><button type="button" data-page="habits">✓<small>Hábitos</small></button></nav>
+    <div id="toast" class="toast"></div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
